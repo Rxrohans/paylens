@@ -219,10 +219,14 @@ def get_llm() -> ChatGroq:
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise ValueError("GROQ_API_KEY not found. Check your .env file!")
+    # llama-3.1-8b-instant was shut down on Groq's free tier (Aug 2026).
+    # Override with LLM_MODEL in .env, e.g. openai/gpt-oss-120b for higher quality.
     return ChatGroq(
-        model="llama-3.1-8b-instant",
+        model=os.getenv("LLM_MODEL", "openai/gpt-oss-20b"),
         temperature=0,
-        max_tokens=1024,
+        # gpt-oss is a reasoning model: its hidden reasoning tokens count
+        # toward this limit, so leave headroom beyond the visible answer.
+        max_tokens=2048,
         api_key=api_key,
     )
 

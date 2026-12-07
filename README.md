@@ -19,7 +19,7 @@ short_description: AI-powered payment fee explainer with RAG + live search
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-HuggingFace%20Spaces-orange?style=for-the-badge)](https://huggingface.co/spaces/Rxrohans/paylens)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge)](https://python.org)
 [![LangChain](https://img.shields.io/badge/LangChain-0.3-green?style=for-the-badge)](https://langchain.com)
-[![Groq](https://img.shields.io/badge/LLM-Groq%20%2F%20Llama%203.1-red?style=for-the-badge)](https://groq.com)
+[![Groq](https://img.shields.io/badge/LLM-Groq%20%2F%20GPT--OSS%2020B-red?style=for-the-badge)](https://groq.com)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
 
 *"Why did PayPal deduct 7% from my payment?" — PayLens tells you exactly why, and what to do about it.*
@@ -80,7 +80,7 @@ User Question
              ↓
 ┌─────────────────────────────┐
 │  LLM SYNTHESIS              │
-│  • Llama 3.1 via Groq       │
+│  • GPT-OSS 20B via Groq      │
 │  • Two prompt variants      │
 │    (RAG-only / Hybrid)      │
 │  • temperature=0            │
@@ -153,7 +153,7 @@ All sources documented in [`data/SOURCES.md`](data/SOURCES.md).
 
 | Component | Technology | Why |
 |---|---|---|
-| LLM | Llama 3.1 8B Instant via Groq | Free tier (14,400 req/day), fastest inference |
+| LLM | GPT-OSS 20B via Groq (set `LLM_MODEL` in .env) | Free tier, fast inference |
 | Embeddings | `all-MiniLM-L6-v2` | Local, 384-dim, good quality/speed tradeoff |
 | Vector Store | FAISS IndexFlatIP | Cosine similarity, in-memory, no server needed |
 | RAG Framework | LangChain LCEL | Modular chain composition |
@@ -283,18 +283,17 @@ python src/embedder.py
 
 ## 🔧 Swapping the LLM
 
-One line change in `src/chain.py`:
+Set `LLM_MODEL` in `.env` (no code change needed):
 
-```python
-# Current (fastest, 14,400 req/day free)
-model="llama-3.1-8b-instant"
+```bash
+# Default: fast, free tier
+LLM_MODEL=openai/gpt-oss-20b
 
-# Smarter answers (1,000 req/day free)
-model="llama-3.3-70b-versatile"
-
-# Latest Llama 4 (1,000 req/day free)
-model="meta-llama/llama-4-scout-17b-16e-instruct"
+# Smarter answers
+LLM_MODEL=openai/gpt-oss-120b
 ```
+
+Current model IDs: https://console.groq.com/docs/models
 
 ---
 

@@ -373,7 +373,7 @@ with tab_main:
     <div style="text-align:center;margin-top:3rem;border-top:1px solid rgba(255,255,255,0.04);padding-top:1.5rem;">
         <p style="color:#2a2a3a;font-size:0.72rem;letter-spacing:0.06em;">
             PAYLENS &nbsp;·&nbsp; RAG + LIVE SEARCH &nbsp;·&nbsp;
-            LLAMA 3.1 via GROQ &nbsp;·&nbsp; FAISS &nbsp;·&nbsp; LANGCHAIN
+            GPT-OSS 20B via GROQ &nbsp;·&nbsp; FAISS &nbsp;·&nbsp; LANGCHAIN
         </p>
     </div>
     """, unsafe_allow_html=True)
